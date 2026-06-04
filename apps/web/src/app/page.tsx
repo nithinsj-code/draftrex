@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Layers, PenLine, Shield } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
-        <span className="font-display text-2xl font-semibold">
-          Draft<span className="text-primary">Rex</span>
-        </span>
+        <Link href="/" className="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight">
+          <Logo className="h-7 w-7 text-primary" />
+          <span>Draft<span className="text-primary">Rex</span></span>
+        </Link>
         <div className="flex items-center gap-3">
           <Button variant="ghost" asChild>
             <Link href="/login">Log in</Link>

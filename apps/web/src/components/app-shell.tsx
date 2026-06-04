@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -35,8 +36,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/dashboard" className="font-display text-xl font-semibold tracking-tight">
-            Draft<span className="text-primary">Rex</span>
+          <Link href="/dashboard" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+            <Logo className="h-6 w-6 text-primary" />
+            <span>Draft<span className="text-primary">Rex</span></span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
             {navItems.map(({ href, label, icon: Icon }) => (
