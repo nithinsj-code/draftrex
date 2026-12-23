@@ -197,8 +197,13 @@ class SupabaseRepo:
                 "client_id": f"eq.{client_id}",
                 "user_id": f"eq.{user_id}",
             },
+            prefer="return=representation",
         )
-        return response.status_code in (200, 204)
+        response.raise_for_status()
+        rows = response.json()
+        if not isinstance(rows, list):
+            raise ValueError("Expected deleted sample representation")
+        return bool(rows)
 
     async def get_voice_profile(self, user_id: str, client_id: str) -> dict[str, Any] | None:
         response = await self._request(
